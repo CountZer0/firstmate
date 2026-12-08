@@ -1,0 +1,109 @@
+# Live agy detection evidence (target 6d53c511 vs base a231a707)
+Real Antigravity CLI binary (agy 1.5.25, /usr/bin/agy) copied to a disposable mise-shaped install path containing a space:
+<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+Print-mode runs used --model claude-sonnet-5-5-low (the Gemini quota was exhausted) and asked agy to run probe.sh as a tool command; probe.sh wrote the output itself.
+
+## 1. agy --sandbox: tool command under the sandbox init
+== process chain (pid comm argv0) ==
+45 comm=bash argv0=bash
+1 comm=exe argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+== fm-harness.sh ancestry (target) ==
+comm agy
+== fm-harness.sh own (target) ==
+agy
+== session-lock anchor walk (target) ==
+1
+== fm-harness.sh ancestry (base) ==
+== fm-harness.sh own (base) ==
+unknown
+== session-lock anchor walk (base) ==
+== end ==
+
+## 2. agy without sandbox: tool command directly under the antigravity process
+== process chain (pid comm argv0) ==
+3469172 comm=bash argv0=bash
+3468424 comm=antigravity argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+3468422 comm=timeout argv0=timeout
+3468420 comm=bash argv0=/usr/bin/bash
+3459846 comm=claude argv0=/usr/lib/claude-code/claude
+1319 comm=no-mistakes argv0=~/.no-mistakes/bin/no-mistakes
+1191 comm=systemd argv0=/usr/lib/systemd/systemd
+1 comm=systemd argv0=/sbin/init
+== fm-harness.sh ancestry (target) ==
+comm agy
+== fm-harness.sh own (target) ==
+agy
+== session-lock anchor walk (target) ==
+3468424
+== fm-harness.sh ancestry (base) ==
+comm agy
+== fm-harness.sh own (base) ==
+agy
+== session-lock anchor walk (base) ==
+3468424
+== end ==
+
+## 3. Real agy TUI as tmux pane commands on a private socket (agy-exe = same binary started through a symlink named exe, argv[0] the spaced antigravity path; other-exe = a copy of sleep named exe)
+## window agy-tui: pid=3470412 comm=antigravity pane_current_command=John
+   argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   flattened ps args first word: <tmp>~
+   tmux liveness target: alive | base: alive
+   session-lock pid target: live-harness | base: live-harness
+   fm-harness.sh ancestry <pid> target: [comm agy] | base: [comm agy]
+## window agy-exe: pid=3470415 comm=exe pane_current_command=John
+   argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   flattened ps args first word: <tmp>~
+   tmux liveness target: alive | base: ambiguous
+   session-lock pid target: live-harness | base: not-a-harness
+   fm-harness.sh ancestry <pid> target: [comm agy] | base: []
+## window other-exe: pid=3470418 comm=exe pane_current_command=exe
+   argv0=<tmp>/sandbox/exe
+   flattened ps args first word: <tmp>/sandbox/exe
+   tmux liveness target: ambiguous | base: ambiguous
+   session-lock pid target: not-a-harness | base: not-a-harness
+   fm-harness.sh ancestry <pid> target: [] | base: []
+--- agy-tui pane capture ---
+Accessing workspace:
+<tmp>/ws
+Do you trust the contents of this project?
+Antigravity CLI requires permission to read, edit, and execute files here.
+> Yes, I trust this folder
+  No, exit
+  ↑/↓ Navigate · enter Confirm
+Gemini 4 Neon (Medium) · 0% context · 0% 5h left
+--- agy-exe pane capture ---
+Accessing workspace:
+<tmp>/ws
+Do you trust the contents of this project?
+Antigravity CLI requires permission to read, edit, and execute files here.
+> Yes, I trust this folder
+  No, exit
+  ↑/↓ Navigate · enter Confirm
+Gemini 4 Neon (Medium) · 0% context · 0% 5h left
+
+## fm_backend_source with fm-agy-process-lib.sh missing / unreadable (copy of target bin/)
+missing / tmux: rc=1 adapter-not-loaded 
+missing / herdr: rc=1 adapter-not-loaded 
+unreadable / tmux: rc=1 adapter-not-loaded 
+unreadable / herdr: rc=1 adapter-not-loaded 
+present / tmux: rc=0 adapter-loaded 
+present / herdr: <tmp>/bs/backends/herdr.sh: line 79: <tmp>/bin/fm-composer-lib.sh: No such file or directory <tmp>/bs/backends/herdr.sh: line 87: <tmp>/bin/fm-transition-lib.sh: No such file or directory <tmp>/bs/backends/herdr.sh: line 94: <tmp>/bin/fm-agent-process-lib.sh: No such file or directory rc=0 adapter-loaded 
+
+## 5. Targeted tests (line 33 is the pre-existing host-dependent missing-binary test: /usr/bin/agy is installed here; outside this change)
+1:ok - fm-harness.sh: ancestry detects a natively-named agy command
+2:ok - fm-harness.sh: ancestry detects the antigravity binary and its sandbox init under a spaced path
+3:ok - fm-harness.sh: ancestry detects the antigravity command name
+4:ok - fm-harness.sh: ancestry rejects unrelated agy mentions
+10:ok - bin/fm-agent-process-lib.sh: agy, antigravity, and agy's sandbox exe are agents, unrelated exe and fragments are not
+11:ok - fm-session-lock-lib.sh: ancestry recognizes the agy CLI and its sandbox init, never an unrelated exe
+12:ok - fm-session-lock-lib.sh: agy under a spaced install path is a live harness
+13:ok - fm-session-lock-lib.sh: the lock walk anchors on the agy session above a sandbox init, on the init when no agy parent is visible
+33:not ok - a missing agy executable should refuse the spawn
+agy-harness rc=1
+7:ok - tmux liveness: agy's sandbox init under a spaced install path classifies alive; an unrelated exe stays ambiguous
+tmux-liveness rc=0
+26:ok - fm_backend_source: missing Hermes helper refuses every dependent backend before sourcing
+27:ok - fm_backend_source: unreadable Hermes helper refuses every dependent backend before sourcing
+28:ok - fm_backend_source: missing agy helper refuses every dependent backend before sourcing
+29:ok - fm_backend_source: unreadable agy helper refuses every dependent backend before sourcing
+backend rc=0

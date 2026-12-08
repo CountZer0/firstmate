@@ -1,0 +1,73 @@
+# Live agy detection evidence (target c8231d22 vs base a231a707)
+Real Antigravity CLI binary (agy 1.5.25, self-updated to 1.5.26 inside the disposable copy) copied to a
+mise-shaped install path containing a space: <tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+Each print-mode run asked agy to execute probe.sh as a tool command; probe.sh wrote the output below itself.
+
+## 1. agy --sandbox (command sandbox): tool command under the sandbox init
+== process chain (pid comm argv0) ==
+45 comm=bash argv0=bash
+1 comm=exe argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity.1796761910534692741.old
+== fm-harness.sh (target commit) ==
+agy
+== fm-harness.sh (base commit) ==
+unknown
+== session-lock anchor walk (target commit) ==
+1
+== session-lock anchor walk (base commit) ==
+== end ==
+
+## 2. agy without sandbox: tool command directly under the antigravity process
+== process chain (pid comm argv0) ==
+3409486 comm=bash argv0=bash
+3409303 comm=antigravity argv0=<tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+3409302 comm=timeout argv0=timeout
+3409301 comm=bash argv0=/usr/bin/bash
+3407300 comm=bash argv0=/usr/bin/bash
+3397292 comm=claude argv0=/usr/lib/claude-code/claude
+1319 comm=no-mistakes argv0=~/.no-mistakes/bin/no-mistakes
+1191 comm=systemd argv0=/usr/lib/systemd/systemd
+1 comm=systemd argv0=/sbin/init
+== fm-harness.sh (target commit) ==
+agy
+== fm-harness.sh (base commit) ==
+agy
+== session-lock anchor walk (target commit) ==
+3409303
+== session-lock anchor walk (base commit) ==
+3409303
+== end ==
+
+## 3. agy TUI as a tmux pane command (private socket)
+real agy 1.5.26 TUI as the pane command on private tmux socket fm-lab-agy-live
+pane pid=3416165 comm=antigravity
+flattened ps args: <tmp>~ Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+tmux liveness (target commit): alive
+tmux liveness (base commit):   alive
+session-lock fm_harness_pid_alive (target): live-harness
+session-lock fm_harness_pid_alive (base):   live-harness
+--- pane capture ---
+Accessing workspace:
+<tmp>/ws
+Do you trust the contents of this project?
+Antigravity CLI requires permission to read, edit, and execute files here.
+> Yes, I trust this folder
+  No, exit
+  ↑/↓ Navigate · enter Confirm
+Gemini 4 Neon (Medium) · 0% context · 0% 5h left
+
+## 4. First sandbox run through a symlink to /usr/bin/agy (argv[0] is the resolved binary path)
+41 comm=bash argv0=bash
+1 comm=exe argv0=/usr/bin/agy
+fm-harness.sh target: agy | base: unknown
+lock walk target: 1 | base: 1
+
+## 5. Targeted tests
+1:ok - fm-harness.sh: ancestry detects a natively-named agy command
+2:ok - fm-harness.sh: ancestry detects the antigravity binary and its sandbox init under a spaced path
+3:ok - fm-harness.sh: ancestry detects the antigravity command name
+4:ok - fm-harness.sh: ancestry rejects unrelated agy mentions
+10:ok - bin/fm-agent-process-lib.sh: agy, antigravity, and agy's sandbox exe are agents, unrelated exe and fragments are not
+11:ok - fm-session-lock-lib.sh: ancestry recognizes the agy CLI and its sandbox init, never an unrelated exe
+12:ok - fm-session-lock-lib.sh: agy under a spaced install path is a live harness
+13:ok - fm-session-lock-lib.sh: the lock walk anchors on the agy session above a sandbox init, on the init when no agy parent is visible
+ok - tmux liveness: agy's sandbox init under a spaced install path classifies alive; an unrelated exe stays ambiguous
