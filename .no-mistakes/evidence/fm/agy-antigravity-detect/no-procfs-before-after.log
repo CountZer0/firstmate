@@ -1,0 +1,37 @@
+### Simulated procfs-less platform (macOS shape): FM_PROC_ROOT_OVERRIDE=<empty dir>, so no /proc/<pid>/cmdline is readable
+
+## BEFORE (test file at 436b24f8, the head Greptile reviewed)
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_ancestry_detects_the_antigravity_binary_and_sandbox_init>
+not ok - a sandbox init (comm=exe, argv0=.../antigravity) under a spaced install path must be detected as agy, got 'claude'
+exit=1
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_session_lock_reads_argv0_under_a_spaced_path>
+not ok - session lock must recognize comm=exe under a spaced agy install path
+exit=1
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_session_lock_anchors_on_the_session_above_a_sandbox_init>
+not ok - a sandbox init with no visible agy parent must itself be the lock anchor (2195733), got '2172217'
+exit=1
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <ALL>
+ok - fm-harness.sh: ancestry detects a natively-named agy command
+not ok - a sandbox init (comm=exe, argv0=.../antigravity) under a spaced install path must be detected as agy, got 'claude'
+exit=1
+
+## AFTER (test file at 6cd78a2a)
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_ancestry_detects_the_antigravity_binary_and_sandbox_init>
+ok - fm-harness.sh: ancestry detects the antigravity binary and its sandbox init under a spaced path
+exit=0
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_session_lock_reads_argv0_under_a_spaced_path>
+ok - fm-session-lock-lib.sh: agy under a spaced install path is a live harness
+exit=0
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <test_agy_session_lock_anchors_on_the_session_above_a_sandbox_init>
+ok - fm-session-lock-lib.sh: sandbox-init lock anchor under a spaced install path skipped (no procfs argv[0] on this platform)
+exit=0
+$ FM_PROC_ROOT_OVERRIDE=$EMPTY bash <ALL>
+ok - fm-harness.sh: ancestry detects a natively-named agy command
+ok - fm-harness.sh: ancestry detects the antigravity binary and its sandbox init under a spaced path
+ok - fm-harness.sh: ancestry detects the antigravity command name
+ok - fm-harness.sh: ancestry rejects unrelated agy mentions
+ok - bin/fm-agent-process-lib.sh: agy, antigravity, and agy's sandbox exe are agents, unrelated exe and fragments are not
+ok - fm-session-lock-lib.sh: ancestry recognizes the agy CLI and its sandbox init, never an unrelated exe
+ok - fm-session-lock-lib.sh: agy under a spaced install path is a live harness
+ok - fm-session-lock-lib.sh: sandbox-init lock anchor under a spaced install path skipped (no procfs argv[0] on this platform)
+exit=0

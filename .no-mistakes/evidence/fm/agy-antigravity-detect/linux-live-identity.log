@@ -1,0 +1,15 @@
+### Real processes on Linux (procfs present), spaced install path, bin/fm-harness.sh verdict
+comm=antigravity argv0=<spaced>/antigravity-cli/1.5.6/antigravity              -> agy
+comm=exe argv0=<spaced>/antigravity-cli/1.5.6/antigravity (sandbox init)       -> agy
+comm=exe argv0=/usr/local/bin/agy (basename rule)                              -> agy
+ADVERSARIAL comm=exe argv0=<spaced>/tools/other/exe (no agy evidence)          -> claude
+ADVERSARIAL comm=exe argv0=/opt/my-antigravity-cli-fork/tool (fragment)        -> claude
+ADVERSARIAL comm=exe argv0=/opt/x/agy-helper (fragment basename)               -> claude
+
+### Session lock: fm_harness_pid_alive on a live pid under the spaced path
+ps comm=antigravity args=/tmp/tmp.pO5wvYPwRS/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :
+  fm_harness_pid_alive -> live harness
+ps comm=exe args=/tmp/tmp.pO5wvYPwRS/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :
+  fm_harness_pid_alive -> live harness
+ADVERSARIAL ps comm=exe args=/tmp/tmp.pO5wvYPwRS/home/John Doe/tools/other/exe -c sleep 30; :
+  fm_harness_pid_alive -> NOT a harness
