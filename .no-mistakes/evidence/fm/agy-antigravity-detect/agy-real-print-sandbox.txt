@@ -1,0 +1,12 @@
+```
+== process chain (innermost first)
+pid=42 comm=bash argv0=bash
+pid=41 comm=bash argv0=bash
+pid=1 comm=exe argv0=/usr/bin/agy
+== target
+fm-harness.sh verdict: agy
+session-lock walk pids: 1 
+== base
+fm-harness.sh verdict: unknown
+session-lock walk pids: 1 
+```

@@ -1,0 +1,17 @@
+```
+== process chain (innermost first)
+pid=212797 comm=bash argv0=bash
+pid=210967 comm=antigravity argv0=/tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+pid=210966 comm=timeout argv0=timeout
+pid=210952 comm=bash argv0=/usr/bin/bash
+pid=205050 comm=claude argv0=/usr/lib/claude-code/claude
+pid=1315 comm=no-mistakes argv0=~/.no-mistakes/bin/no-mistakes
+pid=1192 comm=systemd argv0=/usr/lib/systemd/systemd
+pid=1 comm=systemd argv0=/sbin/init
+== target
+fm-harness.sh verdict: agy
+session-lock walk pids: 210967 
+== base
+fm-harness.sh verdict: agy
+session-lock walk pids: 210967 
+```

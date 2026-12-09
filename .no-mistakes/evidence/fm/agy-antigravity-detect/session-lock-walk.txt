@@ -1,0 +1,37 @@
+#### target
+-- A: antigravity session -> exe sandbox init (argv0 spaced antigravity-cli path) -> bash tool command
+session_pid=224590
+init_pid=224591 init_comm=exe
+lock_walk=224590 
+harness=agy
+-- B: exe sandbox init with NO agy parent (pid-namespace-like) -> bash tool command
+init_pid=224684 init_comm=exe
+lock_walk=224684 
+harness=agy
+-- C (adversarial): unrelated binary named exe (argv0 /tmp/fm-agy-live.9McfuW/other/exe) -> bash; outer ancestor is this gate's claude (pid 205050 chain)
+exe_pid=224779 comm=exe
+lock_walk=205050 
+harness=claude
+-- D: lock-holder liveness (fm_harness_pid_alive) for a live pid under the spaced path
+comm=antigravity args='/tmp/fm-agy-live.9McfuW/home/Jane Roe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :' -> live-harness
+comm=exe args='/tmp/fm-agy-live.9McfuW/home/Jane Roe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :' -> live-harness
+unrelated comm=exe args='/tmp/fm-agy-live.9McfuW/other/exe -c sleep 30; :' -> not-a-harness
+#### base
+-- A: antigravity session -> exe sandbox init (argv0 spaced antigravity-cli path) -> bash tool command
+session_pid=225052
+init_pid=225053 init_comm=exe
+lock_walk=225052 
+harness=agy
+-- B: exe sandbox init with NO agy parent (pid-namespace-like) -> bash tool command
+init_pid=225158 init_comm=exe
+lock_walk=205050 
+harness=claude
+-- C (adversarial): unrelated binary named exe (argv0 /tmp/fm-agy-live.9McfuW/other/exe) -> bash; outer ancestor is this gate's claude (pid 205050 chain)
+exe_pid=225348 comm=exe
+lock_walk=205050 
+harness=claude
+-- D: lock-holder liveness (fm_harness_pid_alive) for a live pid under the spaced path
+comm=antigravity args='/tmp/fm-agy-live.9McfuW/home/Jane Roe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :' -> live-harness
+comm=exe args='/tmp/fm-agy-live.9McfuW/home/Jane Roe/.local/share/mise/installs/antigravity-cli/1.5.6/antigravity -c sleep 30; :' -> not-a-harness
+unrelated comm=exe args='/tmp/fm-agy-live.9McfuW/other/exe -c sleep 30; :' -> not-a-harness
+claude ancestor pids for reference: 6996 25742 64524 64597 64599 64615 64617 64922 64948 99160 105532 128358 128463 205050 213961 

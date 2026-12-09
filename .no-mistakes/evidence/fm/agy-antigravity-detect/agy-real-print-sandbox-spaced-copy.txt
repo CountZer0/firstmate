@@ -1,0 +1,12 @@
+```
+== process chain (innermost first)
+pid=40 comm=bash argv0=bash
+pid=39 comm=bash argv0=bash
+pid=1 comm=exe argv0=/tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity.1796815061106387981.old
+== target
+fm-harness.sh verdict: agy
+session-lock walk pids: 1 
+== base
+fm-harness.sh verdict: unknown
+session-lock walk pids: 
+```

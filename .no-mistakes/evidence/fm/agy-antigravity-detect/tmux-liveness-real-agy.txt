@@ -1,0 +1,25 @@
+## window agy-tui: pane_pid=219814 comm=antigravity argv0=/tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   ps args (flattened): /tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   target fm_backend_agent_state = alive
+   base fm_backend_agent_state = alive
+## window agy-exe: pane_pid=219818 comm=exe argv0=/tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   ps args (flattened): /tmp/fm-agy-live.9McfuW/home/John Doe/.local/share/mise/installs/antigravity-cli/1.5.25/antigravity
+   target fm_backend_agent_state = alive
+   base fm_backend_agent_state = ambiguous
+## window other-exe: pane_pid=219821 comm=exe argv0=/tmp/fm-agy-live.9McfuW/other/exe
+   ps args (flattened): /tmp/fm-agy-live.9McfuW/other/exe -c sleep 900; :
+   target fm_backend_agent_state = ambiguous
+   base fm_backend_agent_state = ambiguous
+## window idle: pane_pid=219806 comm=sh argv0=/bin/sh
+   ps args (flattened): /bin/sh
+   target fm_backend_agent_state = dead
+   base fm_backend_agent_state = dead
+## agy-tui pane capture
+Accessing workspace:
+/tmp/fm-agy-live.9McfuW/tui
+Do you trust the contents of this project?
+Antigravity CLI requires permission to read, edit, and execute files here.
+> Yes, I trust this folder
+  No, exit
+  ↑/↓ Navigate · enter Confirm
+Gemini 4 Neon (Medium) · 0% context · 99% 5h left
